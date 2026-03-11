@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homestay & Local Guide Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Prototype platform connecting travellers with homestays and nearby attractions with role-based views: Admin, Host, Tourist, Guide.">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🏡</div>
+      <div>
+        <h1>StayLocal</h1>
+        <p class="tagline">Homestays, local insights, nearby attractions</p>
+      </div>
+    </div>
+
+    <nav class="role-tabs" role="tablist" aria-label="User roles">
+      <button class="tab is-active" data-role="tourist" role="tab" aria-selected="true">Tourist</button>
+      <button class="tab" data-role="host" role="tab" aria-selected="false">Host</button>
+      <button class="tab" data-role="guide" role="tab" aria-selected="false">Local Guide</button>
+      <button class="tab" data-role="admin" role="tab" aria-selected="false">Admin</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Tourist View -->
+    <section id="view-tourist" class="view is-active" aria-labelledby="tab-tourist">
+      <div class="split">
+        <section class="panel">
+          <header class="panel-header">
+            <h2>Find a Homestay</h2>
+            <div class="filters">
+              <input id="searchInput" class="input" type="search" placeholder="Search by city, host, amenities..." aria-label="Search homestays">
+              <select id="priceFilter" class="input" aria-label="Filter by price">
+                <option value="">Any price</option>
+                <option value="low">Budget</option>
+                <option value="mid">Mid-range</option>
+                <option value="high">Premium</option>
+              </select>
+            </div>
+          </header>
+          <ul id="homestayList" class="card-list" aria-live="polite"></ul>
+        </section>
+
+        <aside class="panel">
+          <header class="panel-header">
+            <h2>Nearby Attractions</h2>
+          </header>
+          <ul id="attractionList" class="card-list" aria-live="polite"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Host View -->
+    <section id="view-host" class="view" hidden>
+      <header class="panel-header">
+        <h2>Your Homestays</h2>
+        <button id="addStayBtn" class="btn primary">Add Homestay</button>
+      </header>
+      <ul id="hostStayList" class="card-list" aria-live="polite"></ul>
+      <header class="panel-header mt-lg">
+        <h3>Bookings</h3>
+      </header>
+      <ul id="hostBookingList" class="card-list" aria-live="polite"></ul>
+    </section>
+
+    <!-- Guide View -->
+    <section id="view-guide" class="view" hidden>
+      <header class="panel-header">
+        <h2>Local Insights</h2>
+        <div class="row gap">
+          <input id="guideCity" class="input" placeholder="City" aria-label="City">
+          <input id="guideTip" class="input flex-2" placeholder="Share a quick recommendation" aria-label="Tip">
+          <button id="addTipBtn" class="btn primary">Post</button>
+        </div>
+      </header>
+      <ul id="guideTips" class="card-list" aria-live="polite"></ul>
+    </section>
+
+    <!-- Admin View -->
+    <section id="view-admin" class="view" hidden>
+      <div class="split">
+        <section class="panel">
+          <header class="panel-header">
+            <h2>Manage Listings</h2>
+          </header>
+          <ul id="adminListingList" class="card-list" aria-live="polite"></ul>
+        </section>
+        <section class="panel">
+          <header class="panel-header">
+            <h2>Users</h2>
+          </header>
+          <ul id="adminUserList" class="card-list" aria-live="polite"></ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modals -->
+  <dialog id="bookingDialog" class="modal">
+    <form method="dialog" class="modal-body" id="bookingForm">
+      <header class="modal-header">
+        <h3>Book Homestay</h3>
+      </header>
+      <div class="row gap">
+        <label class="field">
+          <span>Check-in</span>
+          <input type="date" id="checkIn" required>
+        </label>
+        <label class="field">
+          <span>Check-out</span>
+          <input type="date" id="checkOut" required>
+        </label>
+        <label class="field">
+          <span>Guests</span>
+          <input type="number" id="numGuests" min="1" value="2" required>
+        </label>
+      </div>
+      <menu class="modal-actions">
+        <button type="reset" class="btn">Cancel</button>
+        <button type="submit" class="btn primary">Confirm</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="app-footer">
+    <small>Prototype build · Works offline · Data stored locally</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
